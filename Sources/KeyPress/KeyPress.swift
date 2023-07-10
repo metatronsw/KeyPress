@@ -1,10 +1,16 @@
 import SwiftUI
 import UniformTypeIdentifiers
 
+// MARK: insert: .onReceive(NotificationCenter.default.publisher(for: .keyPressed)) { keys in keyboard(keys) }
+
+
+
+@available(iOS 15.0, macOS 15.0, *)
 
 struct TextFieldKey: View {
 	
 	@Binding var value: Int
+	
 	@State private var str = ""
 	@FocusState private var isFocused: Bool
 	
@@ -80,7 +86,7 @@ struct TextFieldKey: View {
 #if os(iOS) && !targetEnvironment(macCatalyst)
 import UIKit
 
-struct KeyObserverView: UIViewControllerRepresentable {
+public struct KeyObserverView: UIViewControllerRepresentable {
 	
 	typealias UIViewControllerType = KeyObserver
 	
@@ -90,7 +96,7 @@ struct KeyObserverView: UIViewControllerRepresentable {
 	
 }
 
-class KeyObserver: UIViewController {
+public class KeyObserver: UIViewController {
 	
 	override func pressesBegan(_ presses: Set<UIPress>, with event: UIPressesEvent?) {
 	
@@ -109,12 +115,12 @@ class KeyObserver: UIViewController {
 
 
 
-extension Notification.Name {
+public extension Notification.Name {
 	static let keyPressed = Notification.Name("keyPressed")
 }
 
 
-class UniKeyPressController {
+public class UniKeyPressController {
 	
 #if os(iOS) && !targetEnvironment(macCatalyst)
 	static func keySend(fromIOS presses: Set<UIPress>, with event: UIPressesEvent?) {
@@ -131,7 +137,7 @@ class UniKeyPressController {
 	}
 	
 #elseif os(macOS) && !targetEnvironment(macCatalyst)
-	static func keySend(fromMAC event: NSEvent) {
+	public static func keySend(fromMAC event: NSEvent) {
 		
 		guard let button = KeyboardCodes.init(rawValue: UInt(event.keyCode)) else { return }
 		
@@ -145,11 +151,11 @@ class UniKeyPressController {
 	
 }
 
-
-
-enum KeyboardCodes: UInt, CaseIterable, RawRepresentable {
 	
-	typealias RawValue = UInt
+
+public enum KeyboardCodes: UInt, CaseIterable, RawRepresentable {
+	
+	public typealias RawValue = UInt
 	
 	static let ModifiersList: Array<Self> = [ ._CapsLock, ._Shift, ._Control, ._Option, ._Command, ._NumericPad, ._Help, ._Function ]
 	
