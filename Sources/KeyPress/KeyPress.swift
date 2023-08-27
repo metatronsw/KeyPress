@@ -5,7 +5,7 @@ import UniformTypeIdentifiers
 
 
 
-@available(iOS 15.0, macOS 15.0, *)
+@available(iOS 15.0, macOS 13.0, *)
 
 struct TextFieldKey: View {
 	
