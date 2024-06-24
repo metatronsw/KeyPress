@@ -6,7 +6,6 @@ import UniformTypeIdentifiers
 
 
 @available(iOS 15.0, macOS 13.0, *)
-
 struct TextFieldKey: View {
 	
 	@Binding var value: Int
@@ -63,8 +62,8 @@ struct TextFieldKey: View {
 						switch event.first! {
 							case .UpArrow: num = 1
 							case .DownArrow: num = -1
-							case .LeftArrow: num = value
-							case .RightArrow: num = -(value / 2)
+							case .LeftArrow: num = -(value / 2)
+							case .RightArrow: num = value
 							case .Escape: filter(str) ; isFocused = false
 							default: return
 						}
@@ -84,21 +83,25 @@ struct TextFieldKey: View {
 
 
 #if os(iOS) && !targetEnvironment(macCatalyst)
+
 import UIKit
 
+@available(iOS 13.0, *)
 public struct KeyObserverView: UIViewControllerRepresentable {
 	
-	typealias UIViewControllerType = KeyObserver
+	public typealias UIViewControllerType = KeyObserver
+
+	public init() { }
 	
-	func makeUIViewController(context: Context) -> KeyObserver { KeyObserver() }
+	public func makeUIViewController(context: Context) -> KeyObserver { KeyObserver() }
 	
-	func updateUIViewController(_ uiViewController: KeyObserver, context: Context) { }
+	public func updateUIViewController(_ uiViewController: KeyObserver, context: Context) { }
 	
 }
 
 public class KeyObserver: UIViewController {
 	
-	override func pressesBegan(_ presses: Set<UIPress>, with event: UIPressesEvent?) {
+	override public func pressesBegan(_ presses: Set<UIPress>, with event: UIPressesEvent?) {
 	
 		UniKeyPressController.keySend(fromIOS: presses, with: event)
 		
