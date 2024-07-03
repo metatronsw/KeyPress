@@ -1,6 +1,8 @@
 import SwiftUI
 import UniformTypeIdentifiers
 
+
+
 // MARK: insert: .onReceive(NotificationCenter.default.publisher(for: .keyPressed)) { keys in keyboard(keys) }
 
 
@@ -41,12 +43,15 @@ struct TextFieldKey: View {
 		
 		Group {
 			//			Button(action: { isFocused = false }) {}.keyboardShortcut(.escape, modifiers: [])
-			Button(action: { change(by: 10) }) {}.keyboardShortcut(.upArrow, modifiers: [.control])
-			//			Button(action: { change(by: -10) }) {} .keyboardShortcut(.downArrow, modifiers: [.control])
-		}.opacity(0)
+			Button(action: { change(by: 10) }) {}
+				.keyboardShortcut(.upArrow, modifiers: [.control])
+		}
+		.opacity(0)
 		
 		
 		TextField("", text: $str)
+			.multilineTextAlignment(.center)
+			.border(Color.accentColor)
 			.focused($isFocused)
 			.autocorrectionDisabled()
 		//			.onExitCommand { filter(str) ; isFocused = false}
