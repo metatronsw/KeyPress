@@ -153,7 +153,7 @@ public class UniKeyPressController {
 		buttonset.append(contentsOf: KeyboardCodes.modifierArray(from: UInt(event.modifierFlags.rawValue)))
 		
 		NotificationCenter.default.post(name: .keyPressed, object: buttonset )
-		buttonset.map { print($0, terminator: " ") }
+		buttonset.forEach { print($0, terminator: " ") }
 	}
 #endif
 	
