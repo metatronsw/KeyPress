@@ -8,14 +8,14 @@ import UniformTypeIdentifiers
 
 
 @available(iOS 15.0, macOS 13.0, *)
-struct TextFieldKey: View {
+public struct TextFieldKey: View {
 	
-	@Binding var value: Int
+	@Binding public var value: Int
 	
 	@State private var str = ""
 	@FocusState private var isFocused: Bool
 	
-	init(value: Binding<Int>) {
+	public init(value: Binding<Int>) {
 		self._value = value
 		self._str = State(wrappedValue: value.wrappedValue.description)
 	}
@@ -26,20 +26,20 @@ struct TextFieldKey: View {
 		return numberFormatter
 	}()
 	
-	func filter(_ val: String) {
+	public func filter(_ val: String) {
 		let filtered = val.filter { "0123456789".contains($0) }
 		value = Int(filtered) ?? 0
 		str = value.description
 	}
 	
-	func change(by num: Int) {
+	public func change(by num: Int) {
 		_value.wrappedValue += num
 		str = String(_value.wrappedValue)
 	}
 	
 	
 	
-	var body: some View {
+	public var body: some View {
 		
 		Group {
 			//			Button(action: { isFocused = false }) {}.keyboardShortcut(.escape, modifiers: [])
